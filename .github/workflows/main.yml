@@ -1,0 +1,39 @@
+
+name: Ultra Windows Cloud PC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Start Ultra PC
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: System Information
+        shell: pwsh
+        run: |
+          Write-Host "ULTRA PC INICIADO!"
+          Write-Host "PROCESSADOR:"
+          Get-CimInstance Win32_Processor |
+            Select-Object Name, NumberOfCores,
+            NumberOfLogicalProcessors
+
+          Write-Host "MEMORIA RAM:"
+          Get-CimInstance Win32_ComputerSystem |
+            Select-Object TotalPhysicalMemory
+
+          Write-Host "PLACA DE VIDEO:"
+          Get-CimInstance Win32_VideoController |
+            Select-Object Name
+
+          Write-Host "ARMAZENAMENTO:"
+          Get-PSDrive -PSProvider FileSystem
+
+      - name: Windows Performance
+        shell: pwsh
+        run: |
+          Write-Host "Windows pronto para uso!"
+          systeminfo
+          
